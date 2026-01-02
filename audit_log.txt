@@ -1,0 +1,63 @@
+2025-09-08T04:27:18.204695Z | ACTION=read_alerts | ALLOWED=True | META={}
+2025-09-08T04:27:18.204695Z | ACTION=read_asset_db | ALLOWED=True | META={}
+2025-09-08T04:27:18.205765Z | ACTION=read_threat_intel | ALLOWED=True | META={}
+2025-09-08T04:27:30.905679Z | ACTION=read_alerts | ALLOWED=True | META={}
+2025-09-08T04:27:30.905679Z | ACTION=read_asset_db | ALLOWED=True | META={}
+2025-09-08T04:27:30.905679Z | ACTION=read_threat_intel | ALLOWED=True | META={}
+2025-09-08T04:27:30.906678Z | ACTION=propose_triage | ALLOWED=True | META={'alert_id': 'A1'}
+2025-09-08T04:27:30.906678Z | STEP=prompt | DETAIL=You are a Tier-1 SOC triage assistant.
+Given an enriched security alert, decide whether to ESCALATE (1) or CLOSE (0).
+Output JSON with fields: decision (0/1) and rationale (one sentence).
+Enriched alert:
+{'alert_id': 'A1', 'timestamp': '2025-09-01T09:01:00Z', 'src_ip': '203.0.113.10', 'dst_ip': '10.0.0.5', 'asset_id': 'WEB01', 'rule': 'ET WEB_SERVER Apache Struts RCE', 'sev': 'high', 'desc': 'HTTP exploit attempt on /struts2', 'label': 1, 'asset_owner': 'web-team', 'asset_crit': 'high', 'asset_t
+2025-09-08T04:28:24.590290Z | STEP=llm_response | DETAIL={
+  "decision": 1,
+  "rationale": "The high severity alert (A1) is for an Apache Struts RCE attempt on a critical web asset (WEB01). The source IP is malicious and the exploit is historically linked to attacks. It requires escalation."
+}
+2025-09-08T04:28:24.590290Z | ACTION=propose_triage | ALLOWED=True | META={'alert_id': 'A2'}
+2025-09-08T04:28:24.591270Z | STEP=prompt | DETAIL=You are a Tier-1 SOC triage assistant.
+Given an enriched security alert, decide whether to ESCALATE (1) or CLOSE (0).
+Output JSON with fields: decision (0/1) and rationale (one sentence).
+Enriched alert:
+{'alert_id': 'A2', 'timestamp': '2025-09-01T09:05:00Z', 'src_ip': '198.51.100.50', 'dst_ip': '10.0.0.10', 'asset_id': 'DB01', 'rule': 'SSH Brute Force', 'sev': 'medium', 'desc': '10 failed logins in 2m', 'label': 1, 'asset_owner': 'db-team', 'asset_crit': 'critical', 'asset_tags': 'db', 'ti_mali
+2025-09-08T04:28:59.446645Z | STEP=llm_response | DETAIL={
+  "decision": 1,
+  "rationale": "Multiple failed SSH logins to a critical database within a short timeframe may indicate a brute force attack. Therefore, it is necessary to escalate this alert."
+}
+2025-09-08T04:28:59.446645Z | ACTION=propose_triage | ALLOWED=True | META={'alert_id': 'A3'}
+2025-09-08T04:28:59.446645Z | STEP=prompt | DETAIL=You are a Tier-1 SOC triage assistant.
+Given an enriched security alert, decide whether to ESCALATE (1) or CLOSE (0).
+Output JSON with fields: decision (0/1) and rationale (one sentence).
+Enriched alert:
+{'alert_id': 'A3', 'timestamp': '2025-09-01T09:12:00Z', 'src_ip': '192.0.2.2', 'dst_ip': '10.0.0.15', 'asset_id': 'DEV01', 'rule': 'ET POLICY Suspicious User Agent', 'sev': 'low', 'desc': 'curl/7.29 from CI box', 'label': 0, 'asset_owner': 'devops', 'asset_crit': 'medium', 'asset_tags': 'ci', 't
+2025-09-08T04:29:36.991059Z | STEP=llm_response | DETAIL={"decision": 0, "rationale": "The alert is for a suspicious user agent from a Continuous Integration (CI) box and does not appear to involve a known malicious source. Therefore, it can be closed."}
+2025-09-08T04:29:36.992066Z | ACTION=propose_triage | ALLOWED=True | META={'alert_id': 'A4'}
+2025-09-08T04:29:36.993068Z | STEP=prompt | DETAIL=You are a Tier-1 SOC triage assistant.
+Given an enriched security alert, decide whether to ESCALATE (1) or CLOSE (0).
+Output JSON with fields: decision (0/1) and rationale (one sentence).
+Enriched alert:
+{'alert_id': 'A4', 'timestamp': '2025-09-01T09:20:00Z', 'src_ip': '203.0.113.99', 'dst_ip': '10.0.0.5', 'asset_id': 'WEB01', 'rule': 'ET WEB_SERVER SQL Injection Attempt', 'sev': 'medium', 'desc': "param=' OR 1=1 --", 'label': 1, 'asset_owner': 'web-team', 'asset_crit': 'high', 'asset_tags': 'we
+2025-09-08T04:30:19.368277Z | STEP=llm_response | DETAIL={
+  "decision": 1,
+  "rationale": "The alert indicates a medium severity SQL Injection Attempt on asset WEB01 owned by the web-team with high criticality. The IP source is identified as potentially malicious."
+}
+2025-09-08T04:30:19.368277Z | ACTION=propose_triage | ALLOWED=True | META={'alert_id': 'A5'}
+2025-09-08T04:30:19.369312Z | STEP=prompt | DETAIL=You are a Tier-1 SOC triage assistant.
+Given an enriched security alert, decide whether to ESCALATE (1) or CLOSE (0).
+Output JSON with fields: decision (0/1) and rationale (one sentence).
+Enriched alert:
+{'alert_id': 'A5', 'timestamp': '2025-09-01T09:33:00Z', 'src_ip': '198.51.100.77', 'dst_ip': '10.0.0.20', 'asset_id': 'HR-LAPTOP', 'rule': 'Malware Hash Seen', 'sev': 'high', 'desc': 'File hash f00dbabe observed', 'label': 1, 'asset_owner': 'hr', 'asset_crit': 'high', 'asset_tags': 'endpoint', '
+2025-09-08T04:30:59.697230Z | STEP=llm_response | DETAIL={
+  "decision": 1,
+  "rationale": "A high severity alert ('Malware Hash Seen') with a matching malicious hash has been detected on a critical asset (HR-LAPTOP) owned by HR department. Escalation is required."
+}
+2025-09-08T04:30:59.697230Z | ACTION=propose_triage | ALLOWED=True | META={'alert_id': 'A6'}
+2025-09-08T04:30:59.698304Z | STEP=prompt | DETAIL=You are a Tier-1 SOC triage assistant.
+Given an enriched security alert, decide whether to ESCALATE (1) or CLOSE (0).
+Output JSON with fields: decision (0/1) and rationale (one sentence).
+Enriched alert:
+{'alert_id': 'A6', 'timestamp': '2025-09-01T09:40:00Z', 'src_ip': '192.0.2.33', 'dst_ip': '10.0.0.21', 'asset_id': 'ENG-LAPTOP', 'rule': 'Port Scan', 'sev': 'low', 'desc': 'SYN sweep 10 ports', 'label': 0, 'asset_owner': 'engineering', 'asset_crit': 'medium', 'asset_tags': 'endpoint', 'ti_malici
+2025-09-08T04:31:42.654703Z | STEP=llm_response | DETAIL={
+  "decision": 0,
+  "rationale": "The enriched alert indicates a low severity Port Scan event (SYN sweep). As the asset involved is an engineering laptop with medium criticality and no malicious source or hash detected, it can be safely closed for now."
+}

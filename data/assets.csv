@@ -1,0 +1,6 @@
+asset_id,owner,business_criticality,tags
+WEB01,web-team,high,web,prod,pii
+DB01,db-team,critical,db,prod,phi
+DEV01,devops,medium,ci,dev
+HR-LAPTOP,hr,high,endpoint,pii
+ENG-LAPTOP,engineering,medium,endpoint,dev

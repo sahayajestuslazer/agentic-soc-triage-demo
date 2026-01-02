@@ -1,0 +1,7 @@
+alert_id,timestamp,src_ip,dst_ip,asset_id,rule,sev,desc,label
+A1,2025-09-01T09:01:00Z,203.0.113.10,10.0.0.5,WEB01,ET WEB_SERVER Apache Struts RCE,high,"HTTP exploit attempt on /struts2",1
+A2,2025-09-01T09:05:00Z,198.51.100.50,10.0.0.10,DB01,SSH Brute Force,medium,"10 failed logins in 2m",1
+A3,2025-09-01T09:12:00Z,192.0.2.2,10.0.0.15,DEV01,ET POLICY Suspicious User Agent,low,"curl/7.29 from CI box",0
+A4,2025-09-01T09:20:00Z,203.0.113.99,10.0.0.5,WEB01,ET WEB_SERVER SQL Injection Attempt,medium,"param=' OR 1=1 --",1
+A5,2025-09-01T09:33:00Z,198.51.100.77,10.0.0.20,HR-LAPTOP,Malware Hash Seen,high,"File hash f00dbabe observed",1
+A6,2025-09-01T09:40:00Z,192.0.2.33,10.0.0.21,ENG-LAPTOP,Port Scan,low,"SYN sweep 10 ports",0

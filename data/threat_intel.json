@@ -1,0 +1,8 @@
+{
+  "malicious_ips": ["203.0.113.10", "203.0.113.99"],
+  "malicious_hashes": ["f00dbabe"],
+  "signatures": {
+    "ET WEB_SERVER Apache Struts RCE": "High-profile RCE historically linked to exploitation",
+    "ET WEB_SERVER SQL Injection Attempt": "Likely exploit attempt against web app"
+  }
+}
